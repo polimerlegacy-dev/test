@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>eNotar — Acasă</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0d1220; --ink2:#4b5368; --ink3:#8a91a5;
+  --blue:#2f6bff; --green:#1f9d63; --amber:#c97a00; --red:#ff3b30;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;font-feature-settings:"tnum","cv11";
+  background:#e6ebf3;position:relative}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* Background: soft colour fields for the glass to refract */
+.bg{position:absolute;inset:0;overflow:hidden;z-index:0}
+.bg i{position:absolute;border-radius:50%;filter:blur(70px)}
+.bg i:nth-child(1){width:760px;height:620px;left:-160px;top:-220px;background:#8db4ff}
+.bg i:nth-child(2){width:620px;height:520px;left:520px;top:-260px;background:#cfd9ff}
+.bg i:nth-child(3){width:700px;height:600px;right:-200px;top:-120px;background:#d6c6ff}
+.bg i:nth-child(4){width:820px;height:560px;right:-180px;bottom:-300px;background:#ffd0b5}
+.bg i:nth-child(5){width:700px;height:520px;left:-120px;bottom:-320px;background:#a9e6dc}
+.bg i:nth-child(6){width:420px;height:420px;left:640px;top:420px;background:#b9ccff;opacity:.7}
+
+.wrap{position:relative;z-index:1;height:900px;padding:20px 28px 26px;display:flex;flex-direction:column}
+
+/* Liquid glass material */
+.glass{position:relative;border-radius:30px;
+  background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.40));
+  backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.95),inset 0 -1px 1px rgba(255,255,255,.35),0 12px 40px rgba(40,55,100,.10),0 1px 2px rgba(40,55,100,.06)}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(140deg,rgba(255,255,255,1),rgba(255,255,255,.15) 35%,rgba(255,255,255,0) 55%,rgba(255,255,255,.75));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cap{border-radius:999px}
+
+/* Top bar */
+.top{display:flex;align-items:center;justify-content:space-between;height:52px}
+.office{display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;height:52px}
+.office .lg{width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.office b{font-weight:600;font-size:14.5px;display:block;line-height:1.15}
+.office span{font-size:12.5px;color:var(--ink2)}
+.office svg{color:var(--ink3);margin-left:6px;width:16px;height:16px}
+.tabs{display:flex;align-items:center;padding:5px;height:52px;gap:2px}
+.tabs a{padding:0 18px;height:42px;display:flex;align-items:center;gap:8px;border-radius:999px;color:var(--ink2);font-weight:500;position:relative}
+.tabs a.on{color:var(--ink);background:rgba(255,255,255,.85);box-shadow:inset 0 1px 1px #fff,0 2px 10px rgba(40,55,100,.12)}
+.tabs .sep{width:1px;height:22px;background:rgba(13,18,32,.12);margin:0 6px}
+.tabs .n{font-size:11.5px;font-weight:600;color:#fff;background:var(--amber);border-radius:999px;padding:1px 7px;margin-left:2px}
+.right{display:flex;gap:10px;align-items:center}
+.circ{width:52px;height:52px;display:grid;place-items:center;color:var(--ink)}
+.add{height:52px;display:flex;align-items:center;gap:8px;padding:0 22px 0 18px;color:#fff;font-weight:600;
+  background:linear-gradient(180deg,rgba(64,124,255,.95),rgba(38,94,240,.92))!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.55),0 10px 28px rgba(47,107,255,.35)!important}
+
+/* Greeting */
+.hello{display:flex;align-items:flex-end;justify-content:space-between;margin:30px 4px 22px}
+.hello h1{font-size:40px;font-weight:700;letter-spacing:-.035em;line-height:1.05}
+.hello p{font-size:16px;color:var(--ink2);margin-top:8px}
+.hello p b{color:var(--ink);font-weight:600}
+.stats{display:flex;padding:8px}
+.st{padding:10px 22px;min-width:150px}
+.st+.st{border-left:1px solid rgba(13,18,32,.08)}
+.st b{font-size:28px;font-weight:600;letter-spacing:-.03em;display:block;line-height:1.1}
+.st span{font-size:12.5px;color:var(--ink2);display:flex;align-items:center;gap:6px;margin-top:3px}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:none}
+
+/* Grid */
+.grid{flex:1;display:grid;grid-template-columns:430px 1fr 400px;gap:20px;min-height:0}
+.col{display:flex;flex-direction:column;gap:20px;min-height:0}
+.card{padding:22px 24px}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.ch h2{font-size:17px;font-weight:600;letter-spacing:-.02em}
+.ch h2 span{color:var(--ink3);font-weight:500;margin-left:6px}
+.more{font-size:13px;color:var(--blue);font-weight:500}
+
+/* Next appointment (tinted glass) */
+.next{color:#fff;flex:1;display:flex;flex-direction:column;
+  background:linear-gradient(160deg,rgba(52,112,255,.88),rgba(88,86,240,.80))!important;
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -1px 1px rgba(255,255,255,.2),0 18px 50px rgba(47,90,240,.30)!important}
+.next .lbl{display:flex;align-items:center;justify-content:space-between}
+.next .lbl span:first-child{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.pill{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.pill.w{background:rgba(255,255,255,.22);box-shadow:inset 0 1px 1px rgba(255,255,255,.45);color:#fff}
+.next .time{font-size:64px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:18px}
+.next .in{font-size:15px;opacity:.85;margin-top:6px}
+.next .who{margin-top:22px;display:flex;align-items:center;gap:12px}
+.next .av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);box-shadow:inset 0 1px 1px rgba(255,255,255,.5);display:grid;place-items:center;font-weight:600}
+.next .who b{font-size:17px;font-weight:600;display:block}
+.next .who span{font-size:13.5px;opacity:.85}
+.facts{margin-top:18px;border-radius:18px;background:rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.3)}
+.facts div{display:flex;justify-content:space-between;padding:10px 14px;font-size:13.5px}
+.facts div+div{border-top:1px solid rgba(255,255,255,.14)}
+.facts span{opacity:.8}
+.facts b{font-weight:600}
+.nbtn{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:18px}
+.nbtn div{height:44px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:14px}
+.nbtn .a{background:#fff;color:#2f5cf0}
+.nbtn .b{background:rgba(255,255,255,.18);box-shadow:inset 0 1px 1px rgba(255,255,255,.45)}
+
+/* Agenda list */
+.agenda{flex:1;display:flex;flex-direction:column}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:62px 4px 1fr auto;gap:16px;align-items:center;padding:15px 14px;border-radius:20px}
+.row .t{font-size:15px;font-weight:600}
+.row .t small{display:block;font-size:12px;color:var(--ink3);font-weight:500;margin-top:1px}
+.row .bar{height:38px;border-radius:4px}
+.row b{font-weight:600;font-size:15px;display:block}
+.row .s{font-size:13px;color:var(--ink2);margin-top:1px;display:block}
+.row.done{opacity:.5}
+.row.hl{background:rgba(255,255,255,.7);box-shadow:inset 0 1px 1px #fff,0 4px 16px rgba(40,55,100,.08)}
+.st-done{background:rgba(13,18,32,.06);color:var(--ink2)}
+.st-ok{background:rgba(31,157,99,.12);color:var(--green)}
+.st-wait{background:rgba(255,166,0,.16);color:var(--amber)}
+.now{display:flex;align-items:center;gap:10px;padding:4px 14px;margin:2px 0}
+.now span{font-size:12px;font-weight:600;color:var(--red)}
+.now i{flex:1;height:1.5px;background:var(--red);border-radius:2px;position:relative}
+.now i:before{content:"";position:absolute;left:-4px;top:-3.25px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+
+/* Right column */
+.req{padding:14px;border-radius:22px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 1px #fff}
+.req+.req{margin-top:10px}
+.req .h{display:flex;justify-content:space-between;align-items:baseline}
+.req b{font-weight:600;font-size:15px}
+.req .when{font-size:13.5px;font-weight:600}
+.req p{font-size:13px;color:var(--ink2);margin-top:2px}
+.req .acts{display:flex;gap:8px;margin-top:12px}
+.req .acts div{height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-weight:600;font-size:13px}
+.req .ok{background:var(--ink);color:#fff}
+.req .alt{background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px rgba(13,18,32,.08)}
+
+.rev{flex:1}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font-size:44px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.stars{display:flex;gap:2px;color:#ff9f0a}
+.stars svg{width:16px;height:16px;fill:currentColor;stroke:none}
+.score span{font-size:13px;color:var(--ink2);display:block;margin-top:4px}
+.quote{margin-top:16px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.55);box-shadow:inset 0 1px 1px #fff;font-size:13.5px;line-height:1.5;color:var(--ink2)}
+.quote b{display:block;margin-top:6px;font-size:12.5px;color:var(--ink);font-weight:600}
+
+.tmrw{margin-top:auto;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:22px;background:rgba(255,255,255,.5);box-shadow:inset 0 1px 1px #fff;color:var(--ink2)}
+.tmrw b{display:block;color:var(--ink);font-weight:600;font-size:14px}
+.tmrw span{font-size:13px}
+.rev{display:flex;flex-direction:column}
+.rev .quote{margin-top:auto}
+.dist{margin:18px 0 16px;display:flex;flex-direction:column;gap:8px}
+.dist div{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--ink2);font-weight:500}
+.dist div span:first-child{width:24px}
+.dist i{flex:1;height:7px;border-radius:999px;background:rgba(13,18,32,.07);overflow:hidden}
+.dist em{display:block;height:100%;border-radius:999px;background:#ff9f0a}
+.free .day{height:8px;border-radius:999px;background:rgba(13,18,32,.07);overflow:hidden;margin:6px 0 4px}
+.free .day i{display:block;height:100%;width:26.6%;border-radius:999px;background:linear-gradient(90deg,#5b8cff,#2f6bff)}
+.free .lbls{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+.slots{display:flex;gap:8px;margin-top:16px}
+.slots div{flex:1;height:40px;border-radius:999px;display:grid;place-items:center;font-weight:600;font-size:14px;background:rgba(255,255,255,.6);box-shadow:inset 0 1px 1px #fff,inset 0 0 0 1px rgba(13,18,32,.05)}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<svg style="display:none">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 01-1 1h-5v-6h-5v6h-5a1 1 0 01-1-1z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M16 2.5v4M8 2.5v4M3.5 9.5h17"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 00-12 0c0 6.5-2.5 8-2.5 8h17S18 15.5 18 9zM10 20.5a2.2 2.2 0 004 0"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></symbol>
+</svg>
+
+<div class="wrap">
+  <!-- Top bar -->
+  <div class="top">
+    <div class="glass cap office"><div class="lg">N</div><div><b>Birou 1</b><span>Proprietar birou</span></div><svg class="i"><use href="#chev"/></svg></div>
+    <nav class="glass cap tabs">
+      <a class="on">Acasă</a><a>Programări<span class="n">2</span></a><a>Servicii</a><a>Program</a>
+      <span class="sep"></span>
+      <a>Echipă</a><a>Recenzii</a><a>Setări</a>
+    </nav>
+    <div class="right">
+      <div class="glass cap circ"><svg class="i"><use href="#search"/></svg></div>
+      <div class="glass cap circ"><svg class="i"><use href="#bell"/></svg></div>
+      <div class="glass cap add"><svg class="i" style="stroke-width:2.2"><use href="#plus"/></svg>Programare nouă</div>
+    </div>
+  </div>
+
+  <!-- Greeting + stats -->
+  <div class="hello">
+    <div>
+      <h1>Bună dimineața, Birou 1</h1>
+      <p>Marți, 15 decembrie · <b>6 programări azi</b>, dintre care <b>2 așteaptă confirmarea ta</b>.</p>
+    </div>
+    <div class="glass stats">
+      <div class="st"><b>6</b><span>Programări azi</span></div>
+      <div class="st"><b>2</b><span><i class="dot" style="background:#ffa600"></i>De confirmat</span></div>
+      <div class="st"><b>2</b><span><i class="dot" style="background:var(--green)"></i>Confirmate</span></div>
+      <div class="st"><b>2</b><span><i class="dot" style="background:#9aa1b3"></i>Finalizate</span></div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <!-- Left: next appointment -->
+    <div class="col">
+      <div class="glass card next">
+        <div class="lbl"><span>Urmează</span><span class="pill w"><svg class="i" style="width:14px;height:14px;stroke-width:2.4"><use href="#check"/></svg>Confirmată</span></div>
+        <div class="time">11:15</div>
+        <div class="in">în 7 minute · 75 min</div>
+        <div class="who"><div class="av">EM</div><div><b>Elena Marin</b><span>Contract de vânzare-cumpărare · imobil</span></div></div>
+        <div class="facts">
+          <div><span>Notar</span><b>Ana Pop</b></div>
+          <div><span>Cabinet</span><b>Cabinetul 1</b></div>
+          <div><span>Documente primite</span><b>3 din 4</b></div>
+        </div>
+        <div class="nbtn"><div class="a">Clientul a sosit</div><div class="b"><svg class="i" style="width:16px;height:16px"><use href="#doc"/></svg>Vezi dosarul</div></div>
+      </div>
+      <div class="glass card free" style="flex:none">
+        <div class="ch" style="margin-bottom:10px"><h2>Locuri libere azi</h2><span class="more">Distribuie linkul</span></div>
+        <div class="day"><i></i></div>
+        <div class="lbls"><span>09:00</span><span>Deschis acum · 11:08</span><span>17:00</span></div>
+        <div class="slots"><div>12:30</div><div>14:30</div><div>15:00</div><div>16:00</div></div>
+      </div>
+    </div>
+
+    <!-- Middle: today's agenda -->
+    <div class="glass card agenda">
+      <div class="ch"><h2>Programările de azi<span>6</span></h2><span class="more">Vezi calendarul</span></div>
+      <div class="list">
+        <div class="row done"><div class="t">09:30<small>45 min</small></div><div class="bar" style="background:#9aa1b3"></div><div><b>Andrei Ionescu</b><span class="s">Procură generală · Ana Pop</span></div><span class="pill st-done">Finalizată</span></div>
+        <div class="row done"><div class="t">10:00<small>60 min</small></div><div class="bar" style="background:#9aa1b3"></div><div><b>Familia Georgescu</b><span class="s">Dezbatere succesiune · Mihai Stan</span></div><span class="pill st-done">Finalizată</span></div>
+        <div class="now"><span>Acum · 11:08</span><i></i></div>
+        <div class="row hl"><div class="t">11:15<small>75 min</small></div><div class="bar" style="background:var(--blue)"></div><div><b>Elena Marin</b><span class="s">Contract vânzare-cumpărare · Ana Pop</span></div><span class="pill st-ok">Confirmată</span></div>
+        <div class="row"><div class="t">13:30<small>60 min</small></div><div class="bar" style="background:var(--green)"></div><div><b>Victor Neagu</b><span class="s">Act constitutiv SRL · Mihai Stan</span></div><span class="pill st-ok">Confirmată</span></div>
+        <div class="row"><div class="t">14:00<small>60 min</small></div><div class="bar" style="background:#ffa600"></div><div><b>Cristian Dobre</b><span class="s">Testament autentic · Ana Pop</span></div><span class="pill st-wait">De confirmat</span></div>
+        <div class="row"><div class="t">15:30<small>30 min</small></div><div class="bar" style="background:#ffa600"></div><div><b>Raluca Popa</b><span class="s">Legalizare semnătură · Ioana Radu</span></div><span class="pill st-wait">De confirmat</span></div>
+      </div>
+      <div class="tmrw"><svg class="i"><use href="#cal"/></svg><div><b>Mâine · 5 programări</b><span>Prima la 09:00 — Maria Vasilescu, succesiune</span></div><span class="more" style="margin-left:auto">Deschide</span></div>
+    </div>
+
+    <!-- Right: needs action + reviews -->
+    <div class="col">
+      <div class="glass card" style="flex:none">
+        <div class="ch"><h2>Așteaptă confirmarea ta<span>2</span></h2></div>
+        <div class="req">
+          <div class="h"><b>Cristian Dobre</b><span class="when">Azi, 14:00</span></div>
+          <p>Testament autentic · client nou</p>
+          <div class="acts"><div class="ok">Confirmă</div><div class="alt">Propune altă oră</div></div>
+        </div>
+        <div class="req">
+          <div class="h"><b>Raluca Popa</b><span class="when">Azi, 15:30</span></div>
+          <p>Legalizare semnătură · 3 documente</p>
+          <div class="acts"><div class="ok">Confirmă</div><div class="alt">Propune altă oră</div></div>
+        </div>
+      </div>
+      <div class="glass card rev">
+        <div class="ch"><h2>Recenzii</h2><span class="more">Vezi toate</span></div>
+        <div class="score"><b>4,2</b><div>
+          <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg style="opacity:.3"><use href="#star"/></svg></div>
+          <span>din 5 recenzii · 1 nouă</span></div></div>
+        <div class="dist">
+          <div><span>5★</span><i><em style="width:60%"></em></i><span>3</span></div>
+          <div><span>4★</span><i><em style="width:0"></em></i><span>0</span></div>
+          <div><span>3★</span><i><em style="width:40%"></em></i><span>2</span></div>
+        </div>
+        <div class="quote">„Rapid, clar și foarte amabili. Am rezolvat procura în 20 de minute.”<b>Mihai T. · acum 2 zile</b></div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

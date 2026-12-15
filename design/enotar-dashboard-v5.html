@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>eNotar — Acasă</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f4ef; --ink:#151412; --ink2:#5f5b53; --ink3:#9b968c; --rule:#dcd7cd; --rule2:#e9e5dd;
+  --red:#b42318; --gray:#b9b4aa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;font-feature-settings:"tnum"}
+.serif{font-family:'Newsreader',Georgia,serif}
+.caps{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;height:900px}
+
+/* Sidebar */
+.side{width:224px;border-right:1px solid var(--rule);padding:30px 28px;display:flex;flex-direction:column}
+.logo{font-family:'Newsreader',serif;font-size:28px;font-weight:500;letter-spacing:-.02em;line-height:1}
+.logo span{color:var(--red)}
+.office{margin-top:26px;padding:12px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center}
+.office b{font-weight:600;display:block}
+.office small{color:var(--ink3);font-size:12.5px}
+.office svg{color:var(--ink3)}
+.nav{margin-top:28px}
+.nav .caps{color:var(--ink3);margin-bottom:10px;display:block}
+.nav a{display:flex;justify-content:space-between;align-items:baseline;padding:7px 0;color:var(--ink2);font-size:14.5px}
+.nav a.on{color:var(--ink);font-weight:600}
+.nav a{position:relative}
+.nav a.on:before{content:"";position:absolute;left:-16px;top:50%;width:6px;height:6px;background:var(--red);transform:translateY(-50%)}
+.nav a em{font-style:normal;font-size:12px;color:var(--ink3)}
+.nav a em.r{color:var(--red);font-weight:600}
+.nav+.nav{margin-top:26px}
+.sfoot{margin-top:auto;font-size:12.5px;color:var(--ink2);line-height:1.6}
+.sfoot b{color:var(--ink);font-weight:600;display:flex;align-items:center;gap:8px}
+.sfoot b i{width:7px;height:7px;border-radius:50%;background:#2f7d4f}
+.sfoot u{text-decoration:none;border-bottom:1px solid var(--rule)}
+
+/* Main */
+.main{flex:1;padding:30px 44px 32px;display:flex;flex-direction:column;min-width:0}
+.mast{display:flex;justify-content:space-between;align-items:flex-start}
+.mast h1{font-family:'Newsreader',serif;font-weight:400;font-size:54px;line-height:1.02;letter-spacing:-.025em;margin-top:12px;max-width:900px}
+.mast h1 em{font-style:italic;color:var(--red)}
+.tools{display:flex;gap:10px;align-items:center}
+.srch{display:flex;align-items:center;gap:8px;width:260px;border-bottom:1px solid var(--ink);padding:9px 2px;color:var(--ink3)}
+.srch kbd{margin-left:auto;font:500 11px Inter;color:var(--ink3)}
+.btn{background:var(--ink);color:var(--paper);padding:11px 18px;font-weight:600;display:flex;align-items:center;gap:8px;border-radius:2px}
+.figs{display:flex;gap:0;margin-top:22px}
+.fig{padding-right:32px;margin-right:32px;border-right:1px solid var(--rule)}
+.fig:last-child{border:0}
+.fig b{font-family:'Newsreader',serif;font-size:34px;font-weight:500;line-height:1;letter-spacing:-.02em}
+.fig span{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--ink2);margin-top:6px}
+.sq{width:8px;height:8px;display:inline-block;flex:none}
+
+/* Day ribbon */
+.ribbon{margin-top:28px;border-top:2px solid var(--ink);padding-top:14px}
+.rh{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.rh .meta{font-size:12.5px;color:var(--ink2)}
+.track{position:relative;height:56px;border-left:1px solid var(--rule);
+  background-image:linear-gradient(90deg,var(--rule) 1px,transparent 1px);background-size:12.5% 100%}
+.track:after{content:"";position:absolute;right:0;top:0;bottom:0;border-right:1px solid var(--rule)}
+.blk{position:absolute;top:8px;bottom:8px;padding:7px 9px;font-size:12px;line-height:1.25;overflow:hidden;white-space:nowrap;border-radius:2px}
+.blk b{font-weight:600;display:block}
+.blk small{color:inherit;opacity:.75}
+.b-done{background:#e7e3db;color:var(--ink3)}
+.b-ok{background:var(--ink);color:var(--paper)}
+.b-wait{background:transparent;border:1.5px solid var(--red);color:var(--red)}
+.nowm{position:absolute;top:-10px;bottom:-6px;width:0;border-left:1.5px solid var(--red)}
+.nowm span{position:absolute;top:-8px;left:6px;font-size:11px;font-weight:600;color:var(--red);white-space:nowrap}
+.hrs{position:relative;height:14px;font-size:11.5px;color:var(--ink3);margin-top:7px}
+.hrs span{position:absolute;transform:translateX(-50%)}
+.hrs span:first-child{transform:none}
+.hrs span:last-child{transform:translateX(-100%)}
+
+/* Columns */
+.cols{flex:1;display:grid;grid-template-columns:1.05fr 1.5fr 1.1fr;margin-top:26px;border-top:1px solid var(--rule);min-height:0}
+.c{padding:20px 32px 0 0;min-height:0;display:flex;flex-direction:column}
+.c+.c{padding-left:32px;border-left:1px solid var(--rule)}
+.ct{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.lnk{font-size:12.5px;font-weight:600;color:var(--ink);border-bottom:1px solid var(--ink);padding-bottom:1px}
+
+.big{font-family:'Newsreader',serif;font-size:80px;font-weight:400;letter-spacing:-.04em;line-height:.9}
+.in{font-size:13.5px;color:var(--ink2);margin-top:10px}
+.in b{color:var(--ink)}
+.client{font-family:'Newsreader',serif;font-size:26px;font-weight:500;letter-spacing:-.01em;margin-top:20px}
+.svc{color:var(--ink2);font-size:14px;margin-top:2px}
+dl{margin-top:16px;border-top:1px solid var(--rule2)}
+dl div{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--rule2);font-size:13.5px}
+dt{color:var(--ink2)}
+dd{font-weight:500}
+.acts{display:flex;gap:16px;margin-top:auto;padding-bottom:2px;align-items:center}
+
+table{width:100%;border-collapse:collapse}
+td{padding:11px 0;border-bottom:1px solid var(--rule2);vertical-align:middle}
+td.t{width:70px;font-weight:600;font-size:14.5px}
+td.t small{display:block;font-weight:400;color:var(--ink3);font-size:11.5px}
+td .n{font-weight:600;font-size:14.5px}
+td .s{color:var(--ink2);font-size:12.5px;margin-top:1px}
+td.st{text-align:right;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+td.st span{display:inline-flex;align-items:center;gap:7px}
+tr.done td{color:var(--ink3)}
+tr.done td .n,tr.done td .s{color:var(--ink3)}
+tr.cur td{background:linear-gradient(90deg,transparent,#ece8df 6%,#ece8df 94%,transparent)}
+tr.cur td.t{position:relative}
+tr.cur td.t:before{content:"";position:absolute;left:-14px;top:50%;width:6px;height:6px;background:var(--red);transform:translateY(-50%)}
+
+.todo{padding:12px 0;border-bottom:1px solid var(--rule2)}
+.todo:first-of-type{border-top:1px solid var(--rule2)}
+.todo .h{display:flex;justify-content:space-between;align-items:baseline}
+.todo b{font-weight:600;font-size:14.5px}
+.todo .w{font-size:13px;font-weight:600;color:var(--red)}
+.todo p{color:var(--ink2);font-size:12.5px;margin-top:2px}
+.todo .a{display:flex;gap:14px;margin-top:9px;font-size:12.5px;font-weight:600}
+.todo .a span:first-child{background:var(--ink);color:var(--paper);padding:6px 12px;border-radius:2px}
+.todo .a span:last-child{padding:6px 0;border-bottom:1px solid var(--ink3);color:var(--ink2);align-self:center;padding:0 0 1px}
+.tm{margin-top:22px}
+.tm p{font-size:13.5px;color:var(--ink2);margin:6px 0 10px;line-height:1.5}
+.tm p b{color:var(--ink)}
+.rev{margin-top:auto;display:flex;gap:16px;align-items:flex-start;padding-top:14px;border-top:2px solid var(--ink)}
+.rev .sc{font-family:'Newsreader',serif;font-size:46px;line-height:.9;letter-spacing:-.03em}
+.rev p{font-family:'Newsreader',serif;font-style:italic;font-size:15.5px;line-height:1.35;color:var(--ink)}
+.rev small{display:block;color:var(--ink3);font-size:12px;margin-top:5px;font-style:normal;font-family:Inter}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="updown" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+<div class="app">
+  <aside class="side">
+    <div class="logo">eNotar<span>.</span></div>
+    <div class="office"><div><b>Birou 1</b><small>Proprietar birou</small></div><svg class="i"><use href="#updown"/></svg></div>
+    <div class="nav">
+      <span class="caps">Activitate</span>
+      <a class="on">Acasă</a>
+      <a>Programări<em class="r">2 noi</em></a>
+      <a>Servicii<em>12</em></a>
+      <a>Program</a>
+    </div>
+    <div class="nav">
+      <span class="caps">Birou</span>
+      <a>Echipă<em>3</em></a>
+      <a>Recenzii clienți<em>4,2</em></a>
+      <a>Setări</a>
+    </div>
+    <div class="sfoot">
+      <b><i></i>Listare publică activă</b>
+      <u>enotar.ro/birou-1</u>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="mast">
+      <div>
+        <div class="caps">Marți, 15 decembrie 2026 · Birou 1</div>
+        <h1>Șase programări azi.<br><em>Două</em> așteaptă confirmarea ta.</h1>
+      </div>
+      <div class="tools">
+        <div class="srch"><svg class="i"><use href="#search"/></svg>Caută client sau act<kbd>⌘K</kbd></div>
+        <div class="btn"><svg class="i" style="stroke-width:2"><use href="#plus"/></svg>Programare nouă</div>
+      </div>
+    </div>
+
+    <div class="figs">
+      <div class="fig"><b>6</b><span>programări azi</span></div>
+      <div class="fig"><b>2</b><span><i class="sq" style="border:1.5px solid var(--red)"></i>de confirmat</span></div>
+      <div class="fig"><b>2</b><span><i class="sq" style="background:var(--ink)"></i>confirmate</span></div>
+      <div class="fig"><b>2</b><span><i class="sq" style="background:#e1ddd4"></i>finalizate</span></div>
+      <div class="fig"><b>4h 30m</b><span>timp liber rămas</span></div>
+    </div>
+
+    <section class="ribbon">
+      <div class="rh"><span class="caps" style="color:var(--ink)">Ziua de azi</span><span class="meta">Program 09:00 – 17:00 · deschis acum</span></div>
+      <div class="track">
+        <div class="blk b-done" style="left:6.25%;width:calc(9.4% - 3px)"><b>Ionescu</b><small>Procură</small></div>
+        <div class="blk b-done" style="left:calc(15.6% + 3px);width:calc(9.4% - 6px)"><b>Georgescu</b><small>Succesiune</small></div>
+        <div class="blk b-ok" style="left:28.1%;width:calc(15.6% - 3px)"><b>11:15 Elena Marin</b><small>Vânzare-cumpărare</small></div>
+        <div class="blk b-ok" style="left:56.25%;width:calc(12.5% - 3px)"><b>13:30 Neagu</b><small>Act constitutiv</small></div>
+        <div class="blk b-wait" style="left:calc(68.75% + 3px);width:calc(12.5% - 6px)"><b>14:30 Dobre</b><small>Testament</small></div>
+        <div class="blk b-wait" style="left:81.25%;width:calc(6.25% - 3px)"><b>Popa</b><small>15:30</small></div>
+        <div class="nowm" style="left:26.67%"><span>11:08</span></div>
+      </div>
+      <div class="hrs"><span style="left:0.0%">09:00</span><span style="left:12.5%">10:00</span><span style="left:25.0%">11:00</span><span style="left:37.5%">12:00</span><span style="left:50.0%">13:00</span><span style="left:62.5%">14:00</span><span style="left:75.0%">15:00</span><span style="left:87.5%">16:00</span><span style="left:100.0%">17:00</span></div>
+    </section>
+
+    <section class="cols">
+      <div class="c">
+        <div class="ct"><span class="caps">Urmează</span><span class="caps" style="color:#2f7d4f">Confirmată</span></div>
+        <div class="big">11:15</div>
+        <div class="in">în <b>7 minute</b> · durează 75 min</div>
+        <div class="client">Elena Marin</div>
+        <div class="svc">Contract de vânzare-cumpărare, imobil</div>
+        <dl>
+          <div><dt>Notar</dt><dd>Ana Pop</dd></div>
+          <div><dt>Cabinet</dt><dd>Cabinetul 1</dd></div>
+          <div><dt>Documente</dt><dd>3 din 4 primite</dd></div>
+        </dl>
+        <div class="acts"><span class="btn" style="padding:9px 14px;font-size:13px">Clientul a sosit</span><span class="lnk">Deschide dosarul</span></div>
+      </div>
+
+      <div class="c">
+        <div class="ct"><span class="caps">Agenda · 6 programări</span><span class="lnk">Calendar complet</span></div>
+        <table>
+          <tr class="done"><td class="t">09:30<small>45 min</small></td><td><div class="n">Andrei Ionescu</div><div class="s">Procură generală · Ana Pop</div></td><td class="st"><span><i class="sq" style="background:#e1ddd4"></i>Finalizată</span></td></tr>
+          <tr class="done"><td class="t">10:15<small>45 min</small></td><td><div class="n">Familia Georgescu</div><div class="s">Dezbatere succesiune · Mihai Stan</div></td><td class="st"><span><i class="sq" style="background:#e1ddd4"></i>Finalizată</span></td></tr>
+          <tr class="cur"><td class="t">11:15<small>75 min</small></td><td><div class="n">Elena Marin</div><div class="s">Contract vânzare-cumpărare · Ana Pop</div></td><td class="st"><span><i class="sq" style="background:var(--ink)"></i>Confirmată</span></td></tr>
+          <tr><td class="t">13:30<small>60 min</small></td><td><div class="n">Victor Neagu</div><div class="s">Act constitutiv SRL · Mihai Stan</div></td><td class="st"><span><i class="sq" style="background:var(--ink)"></i>Confirmată</span></td></tr>
+          <tr><td class="t">14:30<small>60 min</small></td><td><div class="n">Cristian Dobre</div><div class="s">Testament autentic · Ana Pop</div></td><td class="st" style="color:var(--red)"><span><i class="sq" style="border:1.5px solid var(--red)"></i>De confirmat</span></td></tr>
+          <tr><td class="t">15:30<small>30 min</small></td><td><div class="n">Raluca Popa</div><div class="s">Legalizare semnătură · Ioana Radu</div></td><td class="st" style="color:var(--red)"><span><i class="sq" style="border:1.5px solid var(--red)"></i>De confirmat</span></td></tr>
+        </table>
+      </div>
+
+      <div class="c">
+        <div class="ct"><span class="caps" style="color:var(--red)">De confirmat · 2</span></div>
+        <div class="todo">
+          <div class="h"><b>Cristian Dobre</b><span class="w">azi, 14:30</span></div>
+          <p>Testament autentic · client nou</p>
+          <div class="a"><span>Confirmă</span><span>Propune altă oră</span></div>
+        </div>
+        <div class="todo">
+          <div class="h"><b>Raluca Popa</b><span class="w">azi, 15:30</span></div>
+          <p>Legalizare semnătură · 3 documente</p>
+          <div class="a"><span>Confirmă</span><span>Propune altă oră</span></div>
+        </div>
+        <div class="tm"><span class="caps">Mâine</span><p><b>5 programări</b>, prima la 09:00 — Maria Vasilescu, succesiune.</p><span class="lnk">Vezi ziua de mâine</span></div>
+        <div class="rev">
+          <div class="sc">4,2</div>
+          <div><p>„Rapid, clar și foarte amabili. Am rezolvat procura în 20 de minute.”</p><small>Mihai T., acum 2 zile · 5 recenzii în total</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

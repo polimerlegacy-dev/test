@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>eNotar — Acasă</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#f3f1ec; --ink2:#a9a59c; --ink3:#6f6c66;
+  --green:#7cc3a0; --amber:#e3ac55; --red:#ff6b57;
+  --line:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden}
+body{font-family:'Inter',system-ui,sans-serif;color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;font-feature-settings:"tnum","cv11";background:#0d0d0c;position:relative}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.bg{position:absolute;inset:0;overflow:hidden}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px)}
+.bg i:nth-child(1){width:700px;height:600px;left:-200px;top:-260px;background:#263a31;opacity:.9}
+.bg i:nth-child(2){width:800px;height:520px;left:620px;top:-320px;background:#2b2a27}
+.bg i:nth-child(3){width:760px;height:620px;right:-260px;bottom:-280px;background:#3a2e22;opacity:.8}
+.bg i:nth-child(4){width:620px;height:520px;left:260px;bottom:-360px;background:#1f2d28}
+
+.wrap{position:relative;z-index:1;display:flex;gap:20px;height:900px;padding:20px}
+
+/* Dark liquid glass */
+.glass{position:relative;border-radius:28px;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+  backdrop-filter:blur(30px) saturate(150%);-webkit-backdrop-filter:blur(30px) saturate(150%);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.12),inset 0 -1px 1px rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.35)}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:linear-gradient(150deg,rgba(255,255,255,.22),rgba(255,255,255,.04) 35%,rgba(255,255,255,0) 60%,rgba(255,255,255,.10));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.cap{border-radius:999px}
+
+/* Sidebar */
+.side{width:232px;padding:18px 14px;display:flex;flex-direction:column}
+.office{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;border-bottom:1px solid var(--line)}
+.office .lg{width:38px;height:38px;border-radius:12px;background:var(--ink);color:#111;display:grid;place-items:center;font-weight:700}
+.office b{font-weight:600;display:block;font-size:14.5px}
+.office span{font-size:12.5px;color:var(--ink2)}
+.office svg{margin-left:auto;color:var(--ink3);width:16px;height:16px}
+.nav{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.nav .h{font-size:11.5px;color:var(--ink3);font-weight:500;padding:12px 12px 6px}
+.nav a{display:flex;align-items:center;gap:12px;height:42px;padding:0 12px;border-radius:14px;color:var(--ink2);font-weight:500}
+.nav a.on{color:var(--ink);background:rgba(255,255,255,.10);box-shadow:inset 0 1px 1px rgba(255,255,255,.12)}
+.nav .n{margin-left:auto;font-size:11.5px;font-weight:600;color:#1a1306;background:var(--amber);border-radius:999px;padding:1px 7px}
+.sfoot{margin-top:auto;padding:14px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.06)}
+.sfoot .r{display:flex;align-items:center;justify-content:space-between;font-weight:500;font-size:13px}
+.tg{width:34px;height:20px;border-radius:999px;background:var(--green);position:relative}
+.tg:after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff}
+.sfoot small{display:block;color:var(--ink2);font-size:12px;margin-top:6px}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.head{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 4px}
+.head h1{font-size:30px;font-weight:700;letter-spacing:-.03em}
+.head p{color:var(--ink2);font-size:14.5px;margin-top:3px}
+.tools{display:flex;gap:10px}
+.srch{height:48px;width:280px;display:flex;align-items:center;gap:10px;padding:0 18px;color:var(--ink3)}
+.srch kbd{margin-left:auto;font:500 12px Inter;color:var(--ink3)}
+.circ{width:48px;height:48px;display:grid;place-items:center;color:var(--ink2)}
+.add{height:48px;display:flex;align-items:center;gap:8px;padding:0 20px 0 16px;border-radius:999px;background:var(--ink);color:#141412;font-weight:600;box-shadow:inset 0 -1px 1px rgba(0,0,0,.15),0 10px 30px rgba(0,0,0,.35)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:18px 0 16px}
+.st{padding:18px 20px;display:flex;align-items:flex-end;justify-content:space-between}
+.st b{font-size:34px;font-weight:600;letter-spacing:-.04em;line-height:1;display:block}
+.st span{font-size:13px;color:var(--ink2);display:flex;align-items:center;gap:7px;margin-top:8px}
+.st em{font-style:normal;font-size:12.5px;color:var(--ink3)}
+.st.warn{background:linear-gradient(180deg,rgba(227,172,85,.16),rgba(227,172,85,.06))}
+.st.warn em{color:var(--amber)}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+
+.body{flex:1;display:grid;grid-template-columns:1fr 400px;gap:16px;min-height:0}
+.card{padding:20px 22px;display:flex;flex-direction:column;min-height:0}
+.ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.ch h2{font-size:16.5px;font-weight:600;letter-spacing:-.02em}
+.ch h2 span{color:var(--ink3);font-weight:500;margin-left:6px}
+.more{font-size:13px;color:var(--ink2);font-weight:500}
+
+/* Agenda */
+.row{display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.row .t{font-weight:600;font-size:15px}
+.row .t small{display:block;font-size:12px;color:var(--ink3);font-weight:500}
+.row b{font-weight:600;font-size:15px;display:block}
+.row .s{font-size:13px;color:var(--ink2)}
+.row.done{opacity:.42}
+.pill{font-size:12.5px;font-weight:600;padding:5px 11px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.p-done{background:rgba(255,255,255,.07);color:var(--ink2)}
+.p-ok{background:rgba(124,195,160,.13);color:var(--green)}
+.p-wait{background:rgba(227,172,85,.14);color:var(--amber)}
+.now{display:flex;align-items:center;gap:10px;padding:8px 14px 6px}
+.now span{font-size:12px;font-weight:600;color:var(--red)}
+.now i{flex:1;height:1.5px;background:var(--red);opacity:.8}
+
+.feat{margin:4px 0 6px;border-radius:22px;padding:18px 20px;background:rgba(255,255,255,.09);box-shadow:inset 0 1px 1px rgba(255,255,255,.14),0 10px 30px rgba(0,0,0,.25);display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center}
+.feat .big{font-size:46px;font-weight:700;letter-spacing:-.05em;line-height:1}
+.feat .big small{display:block;font-size:13px;font-weight:500;letter-spacing:-.01em;color:var(--green);margin-top:8px}
+.feat .who b{font-size:18px;font-weight:600;display:block}
+.feat .who .s{font-size:13.5px;color:var(--ink2);margin-top:2px}
+.feat .facts{display:flex;gap:8px;margin-top:12px}
+.feat .facts span{font-size:12.5px;color:var(--ink2);padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.06)}
+.feat .facts span b{color:var(--ink);font-weight:600;font-size:12.5px;display:inline}
+.feat .btns{display:flex;flex-direction:column;gap:8px}
+.feat .btns div{height:40px;padding:0 18px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:13.5px;white-space:nowrap}
+.b1{background:var(--ink);color:#141412}
+.b2{background:rgba(255,255,255,.08);box-shadow:inset 0 1px 1px rgba(255,255,255,.1)}
+
+.tmrw{margin-top:auto;display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 1px 1px rgba(255,255,255,.06);color:var(--ink2)}
+.tmrw b{display:block;color:var(--ink);font-weight:600}
+.tmrw span{font-size:13px}
+/* Right */
+.rc{display:flex;flex-direction:column;gap:16px;min-height:0}
+.req{padding:14px 0;border-bottom:1px solid var(--line)}
+.req:last-child{border:0;padding-bottom:0}
+.req .h{display:flex;justify-content:space-between;align-items:baseline}
+.req b{font-weight:600;font-size:15px}
+.req .w{font-weight:600;font-size:13.5px;color:var(--amber)}
+.req p{font-size:13px;color:var(--ink2);margin-top:2px}
+.req .a{display:flex;gap:8px;margin-top:12px}
+.req .a div{height:36px;padding:0 16px;border-radius:999px;display:flex;align-items:center;font-weight:600;font-size:13px}
+.slots{display:flex;gap:8px}
+.slots div{flex:1;height:40px;border-radius:999px;display:grid;place-items:center;font-weight:600;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px rgba(255,255,255,.08)}
+.day{height:6px;border-radius:999px;background:rgba(255,255,255,.08);margin:4px 0 6px;overflow:hidden}
+.day i{display:block;height:100%;width:26.6%;background:var(--green);border-radius:999px}
+.lbls{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3);margin-bottom:14px}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.stars{display:flex;gap:2px;color:var(--ink)}
+.stars svg{width:15px;height:15px;fill:currentColor;stroke:none}
+.score span{font-size:13px;color:var(--ink2);display:block;margin-top:4px}
+.quote{margin-top:14px;font-size:13.5px;color:var(--ink2);line-height:1.5}
+.quote b{color:var(--ink);font-weight:600;font-size:12.5px;display:block;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i><i></i></div>
+<svg style="display:none">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 01-1 1h-5v-6h-5v6h-5a1 1 0 01-1-1z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="16" rx="3.5"/><path d="M16 2.5v4M8 2.5v4M3.5 9.5h17"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5-8.5 4.5L3.5 8z"/><path d="M3.5 12.5l8.5 4.5 8.5-4.5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 5a3.5 3.5 0 010 7M21.5 20c0-2.6-1.6-4.4-3.8-5.1"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></symbol>
+  <symbol id="stars" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8L3.5 9.6l5.9-.8z"/></symbol>
+  <symbol id="cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M2.5 12h3M18.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 00-12 0c0 6.5-2.5 8-2.5 8h17S18 15.5 18 9zM10 20.5a2.2 2.2 0 004 0"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="updown" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+  <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5"/></symbol>
+</svg>
+
+<div class="wrap">
+  <aside class="glass side">
+    <div class="office"><div class="lg">N</div><div><b>Birou 1</b><span>Proprietar birou</span></div><svg class="i"><use href="#updown"/></svg></div>
+    <nav class="nav">
+      <a class="on"><svg class="i"><use href="#home"/></svg>Acasă</a>
+      <a><svg class="i"><use href="#cal"/></svg>Programări<span class="n">2</span></a>
+      <a><svg class="i"><use href="#layers"/></svg>Servicii</a>
+      <a><svg class="i"><use href="#clock"/></svg>Program</a>
+      <div class="h">Administrare birou</div>
+      <a><svg class="i"><use href="#users"/></svg>Echipă</a>
+      <a><svg class="i"><use href="#stars"/></svg>Recenzii clienți</a>
+      <a><svg class="i"><use href="#cog"/></svg>Setări</a>
+    </nav>
+    <div class="sfoot">
+      <div class="r">Listare publică<div class="tg"></div></div>
+      <small>enotar.ro/birou-1</small>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <div><h1>Bună dimineața, Birou 1</h1><p>Marți, 15 decembrie · deschis până la 17:00</p></div>
+      <div class="tools">
+        <div class="glass cap srch"><svg class="i"><use href="#search"/></svg>Caută client sau act<kbd>⌘K</kbd></div>
+        <div class="glass cap circ"><svg class="i"><use href="#bell"/></svg></div>
+        <div class="add"><svg class="i" style="stroke-width:2.2"><use href="#plus"/></svg>Programare nouă</div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="glass st"><div><b>6</b><span>Programări azi</span></div><em>+2 vs. marțea trecută</em></div>
+      <div class="glass st warn"><div><b>2</b><span><i class="dot" style="background:var(--amber)"></i>De confirmat</span></div><em>necesită acțiune</em></div>
+      <div class="glass st"><div><b>2</b><span><i class="dot" style="background:var(--green)"></i>Confirmate</span></div><em>rămase azi</em></div>
+      <div class="glass st"><div><b>2</b><span><i class="dot" style="background:var(--ink3)"></i>Finalizate</span></div><em>18 săptămâna asta</em></div>
+    </div>
+
+    <div class="body">
+      <div class="glass card">
+        <div class="ch"><h2>Programările de azi<span>6</span></h2><span class="more">Vezi calendarul</span></div>
+        <div class="row done"><div class="t">09:30<small>45 min</small></div><div><b>Andrei Ionescu</b><span class="s">Procură generală · Ana Pop</span></div><span class="pill p-done">Finalizată</span></div>
+        <div class="row done"><div class="t">10:00<small>60 min</small></div><div><b>Familia Georgescu</b><span class="s">Dezbatere succesiune · Mihai Stan</span></div><span class="pill p-done">Finalizată</span></div>
+        <div class="now"><span>Acum · 11:08</span><i></i></div>
+        <div class="feat">
+          <div class="big">11:15<small>Urmează · în 7 min</small></div>
+          <div class="who"><b>Elena Marin</b><div class="s">Contract de vânzare-cumpărare, imobil · 75 min</div>
+            <div class="facts"><span>Notar <b>Ana Pop</b></span><span>Cabinet <b>1</b></span><span>Documente <b>3 din 4</b></span></div></div>
+          <div class="btns"><div class="b1">Clientul a sosit</div><div class="b2"><svg class="i" style="width:16px;height:16px"><use href="#doc"/></svg>Vezi dosarul</div></div>
+        </div>
+        <div class="row"><div class="t">13:30<small>60 min</small></div><div><b>Victor Neagu</b><span class="s">Act constitutiv SRL · Mihai Stan</span></div><span class="pill p-ok">Confirmată</span></div>
+        <div class="row"><div class="t">14:00<small>60 min</small></div><div><b>Cristian Dobre</b><span class="s">Testament autentic · Ana Pop</span></div><span class="pill p-wait">De confirmat</span></div>
+        <div class="row" style="border:0"><div class="t">15:30<small>30 min</small></div><div><b>Raluca Popa</b><span class="s">Legalizare semnătură · Ioana Radu</span></div><span class="pill p-wait">De confirmat</span></div>
+        <div class="tmrw"><svg class="i"><use href="#cal"/></svg><div><b>Mâine · 5 programări</b><span>Prima la 09:00 — Maria Vasilescu, succesiune</span></div><span class="more" style="margin-left:auto">Deschide</span></div>
+      </div>
+
+      <div class="rc">
+        <div class="glass card" style="flex:none">
+          <div class="ch" style="margin:0"><h2>Așteaptă confirmarea ta<span>2</span></h2></div>
+          <div class="req"><div class="h"><b>Cristian Dobre</b><span class="w">Azi, 14:00</span></div><p>Testament autentic · client nou</p>
+            <div class="a"><div class="b1">Confirmă</div><div class="b2">Propune altă oră</div></div></div>
+          <div class="req"><div class="h"><b>Raluca Popa</b><span class="w">Azi, 15:30</span></div><p>Legalizare semnătură · 3 documente</p>
+            <div class="a"><div class="b1">Confirmă</div><div class="b2">Propune altă oră</div></div></div>
+        </div>
+        <div class="glass card" style="flex:none">
+          <div class="ch"><h2>Locuri libere azi</h2><span class="more">Distribuie linkul</span></div>
+          <div class="day"><i></i></div>
+          <div class="lbls"><span>09:00</span><span>acum 11:08</span><span>17:00</span></div>
+          <div class="slots"><div>12:30</div><div>14:30</div><div>15:00</div><div>16:00</div></div>
+        </div>
+        <div class="glass card" style="flex:1">
+          <div class="ch"><h2>Recenzii</h2><span class="more">Vezi toate</span></div>
+          <div class="score"><b>4,2</b><div>
+            <div class="stars"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg style="opacity:.3"><use href="#star"/></svg></div>
+            <span>5 recenzii · 1 nouă</span></div></div>
+          <div class="quote">„Rapid, clar și foarte amabili. Am rezolvat procura în 20 de minute.”<b>Mihai T. · acum 2 zile</b></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

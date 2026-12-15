@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<title>eNotar — Acasă</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f7f5; --panel:#fff; --ink:#18181b; --ink2:#52525b; --ink3:#a1a1aa;
+  --line:#e7e6e2; --line2:#f0efeb; --accent:#3e5bd8;
+  --green:#2f9e6a; --amber:#d38b0b; --gray:#a1a1aa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:900px;overflow:hidden}
+body{font-family:'Geist',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:13.5px;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+.mono{font-family:'Geist Mono',monospace}
+svg.i{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app{display:flex;height:900px}
+
+/* Sidebar */
+.side{width:236px;padding:14px 12px;display:flex;flex-direction:column;border-right:1px solid var(--line)}
+.ws{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px}
+.ws .lg{width:26px;height:26px;border-radius:7px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px}
+.ws b{font-weight:600;font-size:13.5px;display:block;line-height:1.2}
+.ws span{font-size:12px;color:var(--ink3)}
+.ws svg{margin-left:auto;color:var(--ink3)}
+.find{display:flex;align-items:center;gap:8px;margin:14px 0 12px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink3)}
+.find kbd{margin-left:auto;font:500 11px 'Geist Mono';color:var(--ink3)}
+.grp{font-size:11.5px;color:var(--ink3);padding:14px 10px 6px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:7px;color:var(--ink2);font-weight:500}
+.nav a svg{color:var(--ink3)}
+.nav a.on{background:#fff;color:var(--ink);box-shadow:0 0 0 1px var(--line),0 1px 2px #0000000a}
+.nav a.on svg{color:var(--ink)}
+.nav .n{margin-left:auto;font:500 11.5px 'Geist Mono';color:var(--ink3)}
+.nav .n.hot{color:var(--amber)}
+.sfoot{margin-top:auto;border-top:1px solid var(--line);padding-top:12px}
+.pub{padding:10px;border-radius:8px;border:1px solid var(--line);background:#fff}
+.pub .r{display:flex;align-items:center;justify-content:space-between}
+.pub b{font-weight:500;font-size:12.5px}
+.tg{width:28px;height:16px;border-radius:9px;background:var(--green);position:relative}
+.tg:after{content:"";position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.pub .u{display:flex;align-items:center;gap:6px;margin-top:8px;font:12px 'Geist Mono';color:var(--ink2)}
+.pub .u svg{margin-left:auto;color:var(--ink3);width:14px;height:14px}
+.me{display:flex;align-items:center;gap:10px;padding:10px 8px 0}
+.me .a{width:26px;height:26px;border-radius:50%;background:#e4e4e0;display:grid;place-items:center;font-size:11.5px;font-weight:600;color:var(--ink2)}
+.me span{font-size:12.5px;color:var(--ink2)}
+.me svg{margin-left:auto;color:var(--ink3)}
+
+/* Main */
+.main{flex:1;display:flex;flex-direction:column;padding:0 28px 24px;min-width:0}
+.head{display:flex;align-items:flex-end;justify-content:space-between;padding:26px 0 20px}
+.head small{color:var(--ink3);font-size:13px}
+.head h1{font-size:24px;font-weight:600;letter-spacing:-.03em;margin-top:2px}
+.tools{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;background:#fff;overflow:hidden}
+.seg span{padding:6px 10px;color:var(--ink2);display:flex;align-items:center;font-weight:500}
+.seg span+span{border-left:1px solid var(--line)}
+.btn{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:16px}
+.st{padding:14px 18px}
+.st+.st{border-left:1px solid var(--line2)}
+.st label{color:var(--ink2);font-size:12.5px;display:flex;align-items:center;gap:7px}
+.st .v{display:flex;align-items:baseline;gap:10px;margin-top:6px}
+.st .v b{font-size:26px;font-weight:500;letter-spacing:-.04em}
+.st .v span{font-size:12px;color:var(--ink3)}
+.st .v span.g{color:var(--green)}
+.dt{width:7px;height:7px;border-radius:50%;display:inline-block}
+
+.body{flex:1;display:grid;grid-template-columns:1fr 360px;gap:16px;min-height:0}
+.pane{background:#fff;border:1px solid var(--line);border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.ph{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line2)}
+.ph h2{font-size:13.5px;font-weight:600}
+.ph h2 span{color:var(--ink3);font-weight:400;margin-left:6px}
+.legend{display:flex;gap:14px;color:var(--ink2);font-size:12px}
+.legend span{display:flex;align-items:center;gap:6px}
+
+/* Calendar */
+.cal{flex:1;display:grid;grid-template-columns:56px 1fr 1fr 1fr;grid-template-rows:38px 1fr;min-height:0}
+.col-h{display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--line2);border-left:1px solid var(--line2);font-weight:500}
+.col-h .a{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:10.5px;font-weight:600}
+.col-h span{color:var(--ink3);font-weight:400;font-size:12px;margin-left:auto}
+.gut{position:relative}
+.gut div{position:absolute;right:10px;font:11px 'Geist Mono';color:var(--ink3);transform:translateY(-50%)}
+.lane{position:relative;border-left:1px solid var(--line2);background-image:linear-gradient(var(--line2) 1px,transparent 1px);background-size:100% 12.5%}
+.ev{position:absolute;left:6px;right:6px;border-radius:6px;padding:7px 9px;border:1px solid;overflow:hidden}
+.ev b{font-weight:500;display:block;font-size:12.5px}
+.ev span{font-size:12px;color:var(--ink2);display:block;margin-top:1px}
+.ev .t{font:11px 'Geist Mono';color:var(--ink3);margin-bottom:3px;display:flex;gap:6px;align-items:center}
+.e-conf{background:#f1f8f4;border-color:#cfe7da}
+.e-conf .t{color:var(--green)}
+.e-pend{background:#fff;border-color:#ecd8b1;border-style:dashed}
+.e-pend .t{color:var(--amber)}
+.e-done{background:#f6f6f4;border-color:var(--line)}
+.e-done b,.e-done span{color:var(--ink3)}
+.e-off{background:repeating-linear-gradient(-45deg,#fafaf8 0 6px,#f3f3f0 6px 12px);border-color:var(--line2)}
+.e-off b{color:var(--ink3);font-weight:400}
+.now{position:absolute;left:0;right:0;height:0;border-top:1.5px solid #e5484d;z-index:2}
+.now:before{content:"";position:absolute;left:-4px;top:-4.5px;width:7px;height:7px;border-radius:50%;background:#e5484d}
+.nowlbl{position:absolute;right:6px;font:500 10.5px 'Geist Mono';color:#fff;background:#e5484d;border-radius:4px;padding:1px 4px;transform:translateY(-50%);z-index:3}
+
+/* Right column */
+.rc{display:flex;flex-direction:column;gap:16px;min-height:0}
+.item{padding:14px 16px;border-bottom:1px solid var(--line2)}
+.item:last-child{border-bottom:0}
+.item .top{display:flex;justify-content:space-between;align-items:baseline}
+.item b{font-weight:500}
+.item .when{font:12px 'Geist Mono';color:var(--ink2)}
+.item p{color:var(--ink2);font-size:12.5px;margin-top:2px}
+.item .acts{display:flex;gap:6px;margin-top:10px}
+.item .btn{padding:5px 10px;font-size:12.5px}
+.badge{font-size:11.5px;color:var(--amber);background:#fdf6e7;border-radius:5px;padding:2px 6px;font-weight:500}
+.rev{padding:16px}
+.rev .score{display:flex;align-items:baseline;gap:8px}
+.rev .score b{font-size:26px;font-weight:500;letter-spacing:-.04em}
+.rev .score span{color:var(--ink3);font-size:12.5px}
+.dist{display:flex;gap:3px;margin:12px 0 14px;height:6px}
+.dist i{border-radius:3px}
+.rev q{display:block;color:var(--ink2);font-size:12.5px;line-height:1.5;quotes:none}
+.rev .by{margin-top:6px;font-size:12px;color:var(--ink3)}
+.slots{display:flex;gap:6px}
+.slots span{flex:1;border:1px solid var(--line);border-radius:8px;padding:7px 9px;font:500 13px 'Geist Mono';color:var(--ink)}
+.slots small{display:block;font:400 11.5px 'Geist';color:var(--ink3);margin-top:1px}
+.slots .more{flex:none;display:grid;place-items:center;color:var(--ink3);font-size:12px;background:#fafaf8}
+.link{color:var(--ink2);font-size:12.5px;display:flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z"/></symbol>
+  <symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M16 2.5v4M8 2.5v4M3 9.5h18"/></symbol>
+  <symbol id="layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5s6.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M21.5 20c0-2.6-1.6-4.4-3.8-5.1"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v3M12 18.5v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2.5 12h3M18.5 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+  <symbol id="updown" viewBox="0 0 24 24"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 012-2h8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></symbol>
+  <symbol id="dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r=".8"/><circle cx="12" cy="12" r=".8"/><circle cx="19" cy="12" r=".8"/></symbol>
+</svg>
+
+<div class="app">
+  <aside class="side">
+    <div class="ws"><div class="lg">N</div><div><b>Birou 1</b><span>Proprietar birou</span></div><svg class="i"><use href="#updown"/></svg></div>
+    <div class="find"><svg class="i"><use href="#search"/></svg>Caută<kbd>⌘K</kbd></div>
+    <nav class="nav">
+      <a class="on"><svg class="i"><use href="#home"/></svg>Acasă</a>
+      <a><svg class="i"><use href="#cal"/></svg>Programări<span class="n hot">2</span></a>
+      <a><svg class="i"><use href="#layers"/></svg>Servicii</a>
+      <a><svg class="i"><use href="#clock"/></svg>Program</a>
+    </nav>
+    <div class="grp">Administrare birou</div>
+    <nav class="nav">
+      <a><svg class="i"><use href="#users"/></svg>Echipă<span class="n">3</span></a>
+      <a><svg class="i"><use href="#star"/></svg>Recenzii clienți</a>
+      <a><svg class="i"><use href="#cog"/></svg>Setări</a>
+    </nav>
+    <div class="sfoot">
+      <div class="pub">
+        <div class="r"><b>Listare publică</b><div class="tg"></div></div>
+        <div class="u">enotar.ro/birou-1<svg class="i"><use href="#copy"/></svg></div>
+      </div>
+      <div class="me"><div class="a">AP</div><span>Ana Pop</span><svg class="i"><use href="#dots"/></svg></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="head">
+      <div><small>Bun venit, Birou 1</small><h1>Marți, 15 decembrie</h1></div>
+      <div class="tools">
+        <div class="seg"><span><svg class="i"><use href="#left"/></svg></span><span>Azi</span><span><svg class="i"><use href="#right"/></svg></span></div>
+        <div class="seg"><span style="background:#f4f4f2;color:var(--ink)">Zi</span><span>Săptămână</span></div>
+        <div class="btn dark"><svg class="i"><use href="#plus"/></svg>Programare nouă</div>
+      </div>
+    </header>
+
+    <section class="stats">
+      <div class="st"><label>Programări azi</label><div class="v"><b>6</b><span class="g">+2 față de marțea trecută</span></div></div>
+      <div class="st"><label><i class="dt" style="background:var(--amber)"></i>De confirmat</label><div class="v"><b>2</b><span>cea mai veche de acum 3 ore</span></div></div>
+      <div class="st"><label><i class="dt" style="background:var(--green)"></i>Confirmate</label><div class="v"><b>3</b><span>2 rămase azi</span></div></div>
+      <div class="st"><label><i class="dt" style="background:var(--gray)"></i>Finalizate</label><div class="v"><b>1</b><span>18 săptămâna aceasta</span></div></div>
+    </section>
+
+    <section class="body">
+      <div class="pane">
+        <div class="ph"><h2>Agenda zilei<span>09:00 – 17:00</span></h2>
+          <div class="legend"><span><i class="dt" style="background:var(--green)"></i>Confirmat</span><span><i class="dt" style="background:var(--amber)"></i>De confirmat</span><span><i class="dt" style="background:var(--gray)"></i>Finalizat</span></div></div>
+        <div class="cal">
+          <div style="border-bottom:1px solid var(--line2)"></div>
+          <div class="col-h"><div class="a" style="background:#e8ecfb;color:var(--accent)">AP</div>Ana Pop<span>notar</span></div>
+          <div class="col-h"><div class="a" style="background:#e9f4ee;color:var(--green)">MS</div>Mihai Stan<span>notar</span></div>
+          <div class="col-h"><div class="a" style="background:#f1f0ec;color:var(--ink2)">IR</div>Ioana Radu<span>secretariat</span></div>
+
+          <div class="gut">
+            <div style="top:0%">09:00</div><div style="top:12.5%">10:00</div><div style="top:25%">11:00</div><div style="top:37.5%">12:00</div><div style="top:50%">13:00</div><div style="top:62.5%">14:00</div><div style="top:75%">15:00</div><div style="top:87.5%">16:00</div>
+          </div>
+          <!-- Ana -->
+          <div class="lane">
+            <div class="ev e-done" style="top:calc(6.25% + 2px);height:calc(9.4% - 4px)"><div class="t">09:30 – 10:15 · finalizat</div><b>Andrei Ionescu</b></div>
+            <div class="ev e-conf" style="top:calc(28.1% + 2px);height:calc(15.6% - 4px)"><div class="t">11:15 – 12:30</div><b>Elena Marin</b><span>Contract vânzare-cumpărare</span></div>
+            <div class="ev e-pend" style="top:calc(62.5% + 2px);height:calc(12.5% - 4px)"><div class="t">14:00 – 15:00</div><b>Cristian Dobre</b><span>Testament autentic</span></div>
+            <div class="now" style="top:26.67%"></div>
+          </div>
+          <!-- Mihai -->
+          <div class="lane">
+            <div class="ev e-conf" style="top:calc(12.5% + 2px);height:calc(12.5% - 4px)"><div class="t">10:00 – 11:00</div><b>Familia Georgescu</b><span>Dezbatere succesiune</span></div>
+            <div class="ev e-off" style="top:calc(43.75% + 2px);height:calc(6.25% - 4px)"><b>Pauză</b></div>
+            <div class="ev e-conf" style="top:calc(56.25% + 2px);height:calc(12.5% - 4px)"><div class="t">13:30 – 14:30</div><b>Victor Neagu</b><span>Act constitutiv SRL</span></div>
+            <div class="now" style="top:26.67%"></div>
+          </div>
+          <!-- Ioana -->
+          <div class="lane">
+            <div class="ev e-pend" style="top:calc(81.25% + 2px);height:calc(6.25% - 4px);padding-top:5px"><div class="t" style="margin:0">15:30 · Raluca Popa — Legalizare</div></div>
+            <div class="now" style="top:26.67%"></div>
+            <div class="nowlbl" style="top:26.67%">11:08</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rc">
+        <div class="pane" style="flex:none">
+          <div class="ph"><h2>De confirmat<span>2</span></h2><a class="link">Toate<svg class="i" style="width:14px;height:14px"><use href="#arrow"/></svg></a></div>
+          <div class="item">
+            <div class="top"><b>Cristian Dobre</b><span class="when">azi, 14:00</span></div>
+            <p>Testament autentic · client nou · cu Ana Pop</p>
+            <div class="acts"><div class="btn dark">Confirmă</div><div class="btn">Propune altă oră</div></div>
+          </div>
+          <div class="item">
+            <div class="top"><b>Raluca Popa</b><span class="when">azi, 15:30</span></div>
+            <p>Legalizare semnătură · 3 documente</p>
+            <div class="acts"><div class="btn dark">Confirmă</div><div class="btn">Propune altă oră</div></div>
+          </div>
+        </div>
+
+        <div class="pane" style="flex:none">
+          <div class="ph"><h2>Disponibilitate</h2><span class="link"><i class="dt" style="background:var(--green)"></i>Deschis până la 17:00</span></div>
+          <div class="item">
+            <p style="margin:0 0 10px">Următoarele intervale libere azi</p>
+            <div class="slots"><span>12:30<small>Ana Pop</small></span><span>14:30<small>Mihai Stan</small></span><span>15:00<small>Ana Pop</small></span><span class="more">+4</span></div>
+          </div>
+        </div>
+
+        <div class="pane" style="flex:1">
+          <div class="ph"><h2>Recenzii</h2><a class="link">Vezi toate<svg class="i" style="width:14px;height:14px"><use href="#arrow"/></svg></a></div>
+          <div class="rev">
+            <div class="score"><b>4,2</b><span>din 5 · 5 recenzii</span><span class="badge" style="margin-left:auto;color:var(--accent);background:#eef1fc">1 nouă</span></div>
+            <div style="display:flex;gap:2px;margin:10px 0 14px"><svg class="i" style="fill:var(--ink);stroke:none;width:14px;height:14px"><use href="#star"/></svg><svg class="i" style="fill:var(--ink);stroke:none;width:14px;height:14px"><use href="#star"/></svg><svg class="i" style="fill:var(--ink);stroke:none;width:14px;height:14px"><use href="#star"/></svg><svg class="i" style="fill:var(--ink);stroke:none;width:14px;height:14px"><use href="#star"/></svg><svg class="i" style="fill:#d4d4d0;stroke:none;width:14px;height:14px"><use href="#star"/></svg></div>
+            <q>„Rapid, clar și foarte amabili. Am rezolvat procura în 20 de minute, fără drumuri în plus.”</q>
+            <div class="by">Mihai T. · acum 2 zile</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
